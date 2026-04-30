@@ -1,0 +1,14 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["../galavi/src/index.ts"],
+  "tsconfig": "../galavi/tsconfig.json",
+  "out": "api",
+  "plugin": ["typedoc-plugin-markdown", "typedoc-vitepress-theme"],
+  "readme": "api-intro.md",
+  "githubPages": false,
+  "hideGenerator": true,
+  "sort": ["source-order"],
+  "excludeInternal": true,
+  "excludePrivate": true,
+  "excludeProtected": false
+}
