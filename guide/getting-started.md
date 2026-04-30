@@ -144,4 +144,4 @@ Both views share the same camera target and LOD state — moving the camera in o
 - Read [Architecture Notes](./architecture) for the layer/view split, tile residency, and per-frame protocol.
 - Read [Plugin Development](./plugins) to add your own layer, control, overlay, or view types.
 - Browse the [API Reference](/api/) for the full public surface.
-- Try the [live examples](https://i-z-j.github.io/galavi-examples/) — `hello-galavi`, `volume-viewer`, `slice-viewer`, and `the-explorer`.
+- Try the [live examples](https://i-z-j.github.io/galavi-examples/).

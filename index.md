@@ -4,9 +4,9 @@ layout: home
 hero:
   name    : "Galavi"
   text    : "WebGPU visualization for scientific data"
-  tagline : "One state model. A few pluggable building blocks. 3D-native."
+  tagline : "One state model. 3D-native."
   image:
-    src : /hero.webp
+    src : /screenshot.webp
     alt : Galavi
   actions:
     - theme : brand
