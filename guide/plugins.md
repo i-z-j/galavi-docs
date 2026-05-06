@@ -17,23 +17,24 @@ Read [Architecture Notes](./architecture) before writing a layer or view plugin.
 
 ## Naming convention
 
-Official and community plugins should be published under the `@galavi/` scope using this convention:
+Official and community plugins should be published under the `@galavi/` scope. Two patterns are used, depending on whether the package implements a registered building block or a data adapter.
 
-```
-@galavi/<building-block-type>-<name>
-```
-
-Where `<building-block-type>` is one of:
+**Building blocks** — `@galavi/<building-block-type>-<name>`:
 
 - `layer-*`   — e.g. `@galavi/layer-heatmap`, `@galavi/layer-pointcloud`
 - `control-*` — e.g. `@galavi/control-trackball`
 - `overlay-*` — e.g. `@galavi/overlay-crosshair`, `@galavi/overlay-axes`
 - `view-*`    — e.g. `@galavi/view-split`, `@galavi/view-mip`
-- `source-*`  — e.g. `@galavi/source-omezarr`, `@galavi/source-precomputed` (tile sources / data adapters; not a registered building block, but conventionally scoped here)
 
-Unofficial / community plugins can use the same convention under their own scope, e.g. `@yourorg/galavi-layer-foo`.
+**Data adapters** — `@galavi/<format>-adapter`:
 
-This convention is conventional, not enforced. Galavi's registries take any string id; the prefix exists so npm searches for `@galavi/layer-` surface what's available.
+- e.g. `@galavi/ome-zarr-adapter`, `@galavi/precomputed-adapter`
+
+Adapters are not a registered building block (there is no `registerSource`); the `-adapter` suffix is the conventional marker so npm searches surface them alongside the building blocks. The format-first ordering reads naturally for data formats (`ome-zarr-adapter`, not `adapter-ome-zarr`).
+
+Unofficial / community plugins can use the same conventions under their own scope, e.g. `@yourorg/layer-awesome` or `@yourorg/myformat-adapter`.
+
+These conventions are conventional, not enforced. Galavi's registries take any string id; the prefix exists so npm searches for `@galavi/layer-` or `@galavi/*-adapter` surface what's available.
 
 ## Anatomy of a plugin
 
@@ -176,10 +177,10 @@ A new view type owns its render pipeline, bind groups, and (for image layers) ti
 
 Tile sources are not a registered building block — there is no `registerSource`. A source is anything that satisfies the public `TileSource` / `TileLoader` contract (see `utils/tile.ts`) and is referenced from a layer's `data` config.
 
-The convention `@galavi/source-omezarr`, `@galavi/source-precomputed`, etc. is for npm discoverability only. A source plugin exports a function or class that returns a `TileLoader`; the application wires it up:
+The convention `@galavi/ome-zarr-adapter`, `@galavi/precomputed-adapter`, etc. is for npm discoverability only. A source plugin exports a function or class that returns a `TileLoader`; the application wires it up:
 
 ```ts
-import { createOMEZarrLoader } from "@galavi/source-omezarr";
+import { createOMEZarrLoader } from "@galavi/ome-zarr-adapter";
 
 const loader = await createOMEZarrLoader({ url: "https://server/data.zarr" });
 

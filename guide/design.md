@@ -22,7 +22,7 @@ A serializable, centralized state model gives us, in the same primitive:
 
 Galavi is a library with a small, registry-based extension API. There are four building-block kinds — **layers**, **controls**, **overlays**, **views** — and each kind has a single registration entry point. Built-in implementations and third-party plugins go through the same path; nothing in the core is privileged.
 
-The intent is that domain-specific functionality lives in plugins that sit outside the core. The first-party tile sources follow the same pattern: an OME-Zarr adapter is planned as an official `@galavi/source-omezarr` plugin rather than baked into the library, so the core stays generic over chunked-pyramid sources.
+The intent is that domain-specific functionality lives in plugins that sit outside the core. The first-party tile sources follow the same pattern: OME-Zarr support ships as the official `@galavi/ome-zarr-adapter` plugin rather than baked into the library, so the core stays generic over chunked-pyramid sources.
 
 ### 3D-native
 
